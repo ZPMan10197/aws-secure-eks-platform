@@ -41,11 +41,11 @@ Requirements carry stable IDs (`FR-*`, `NFR-*`) so architecture decisions can ci
 |---|---|
 | Requirements specification | Complete |
 | Architecture — network | Decided |
-| Architecture — compute | Decided (node remote access outstanding) |
+| Architecture — compute | Decided |
 | Architecture — data, identity, detection | Not started |
 | Threat model | Not started |
 | Terraform — network | Complete: VPC, subnets, IGW, NAT gateways, routing, cost budget |
-| Terraform — compute | EKS cluster and IAM role complete; node group not started |
+| Terraform — compute | Complete: cluster, IAM roles, node group, container registry |
 | Terraform — data, identity, detection | Not started |
 | Control validation scenarios | Not started |
 

@@ -188,9 +188,19 @@ The operational properties are what matter: key usage is recorded in CloudTrail,
 
 **Satisfies** NFR-11.
 
-### 2.7 Not Yet Decided
+### 2.7 Decision Record: Node Remote Access
 
-- Node group remote access configuration (SSH key vs. SSM-only)
+**Decision.** No SSH access to worker nodes. The node group omits the `remote_access` block entirely, so no key pair is associated and no inbound SSH path is created.
+
+**Rationale.** An SSH key pair on worker nodes adds a standing inbound path, a credential to manage and rotate, and a route onto the host that bypasses Kubernetes entirely. Nodes in this platform are disposable — replaced by the node group rather than repaired in place — so interactive host access has no legitimate operational role.
+
+**Access path if required.** AWS Systems Manager Session Manager, which reaches the instance through the SSM agent's outbound connection rather than an inbound port. Access is governed by IAM and every session is recorded in CloudTrail. This requires attaching `AmazonSSMManagedInstanceCore` to the node role, which is deliberately **not** attached: adding it would widen the node role whose over-permissioning VS-2 exists to demonstrate.
+
+**Satisfies** NFR-5.
+
+### 2.8 Compute — Not Yet Decided
+
+- Node security group rules (ALB ingress, RDS egress) — deferred to the data and edge layers
 
 ## 3. Data
 
