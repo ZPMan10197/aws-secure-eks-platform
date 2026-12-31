@@ -12,4 +12,6 @@ resource "aws_vpc_security_group_ingress_rule" "rds_from_nodes" {
   from_port                    = 5432
   to_port                      = 5432
   ip_protocol                  = "tcp"
+  description = "PostgreSQL from EKS worker nodes"
 }
+# No egress rules. RDS accepts connections; it does not initiate them.
