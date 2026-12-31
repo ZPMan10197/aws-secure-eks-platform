@@ -1,3 +1,4 @@
+# No egress rules. RDS accepts connections; it does not initiate them.
 resource "aws_security_group" "rds" {
   name        = "${var.project}-rds"
   description = "PostgreSQL access for EKS worker nodes only"
@@ -12,6 +13,5 @@ resource "aws_vpc_security_group_ingress_rule" "rds_from_nodes" {
   from_port                    = 5432
   to_port                      = 5432
   ip_protocol                  = "tcp"
-  description = "PostgreSQL from EKS worker nodes"
+  description                  = "PostgreSQL from EKS worker nodes"
 }
-# No egress rules. RDS accepts connections; it does not initiate them.
